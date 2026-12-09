@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>国赛数学建模教练</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="shell">
+    <aside class="sidebar" aria-label="应用导航">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <div><strong>国赛建模教练</strong><span>CUMCM TRAINING</span></div>
+      </div>
+      <nav class="main-nav" aria-label="主要页面">
+        <button class="nav-button" type="button" data-page="training" aria-current="page">训练台</button>
+        <button class="nav-button" type="button" data-page="records">训练记录</button>
+        <button class="nav-button" type="button" data-page="resources">官方资料</button>
+      </nav>
+      <div class="case-area">
+        <div class="side-label">训练题库</div>
+        <nav id="case-nav" class="case-nav" aria-label="训练题库"></nav>
+      </div>
+      <div class="sidebar-footer">
+        <button id="profile-button" class="profile-button" type="button"><span class="profile-dot" aria-hidden="true"></span><span><strong>备赛设置</strong><small id="profile-summary">按队伍情况调整训练</small></span><span class="arrow" aria-hidden="true">›</span></button>
+      </div>
+    </aside>
+    <main id="main" class="main" tabindex="-1">
+      <header class="topbar">
+        <span id="location" class="location">训练台</span>
+        <div class="run-status">
+          <span id="connection-status" class="connection-status"><span class="status-dot" aria-hidden="true"></span><span>本地训练</span></span>
+          <label class="ai-control" title="启用后，只在发起教练请求时向已配置的模型发送本轮练习、答题内容和近期对话。"><input id="use-ai" type="checkbox" disabled><span>AI 教练</span></label>
+          <button id="model-settings-button" class="small-button model-settings-button" type="button">模型设置</button>
+        </div>
+      </header>
+      <div id="notice" class="notice" role="status" hidden></div>
+      <div id="screen" class="screen" aria-busy="true"><p class="loading">正在加载训练题库…</p></div>
+    </main>
+  </div>
+
+  <dialog id="profile-dialog" aria-labelledby="profile-title">
+    <form id="profile-form">
+      <div class="dialog-header"><h2 id="profile-title">备赛设置</h2><button class="icon-button" id="profile-close" type="button" aria-label="关闭备赛设置">×</button></div>
+      <p class="muted">保存后，训练台会按队伍分工与时间预算给出每周安排。</p>
+      <div class="form-grid">
+        <label>队伍分工<select name="role"><option>均衡训练</option><option>建模为主</option><option>编程为主</option><option>写作为主</option></select></label>
+        <label>建模基础<select name="level"><option>入门</option><option>有建模基础</option><option>有竞赛经验</option></select></label>
+        <label>距模拟赛或比赛的天数<input name="days" type="number" min="1" max="365" required></label>
+        <label>每周训练小时<input name="hours" type="number" min="1" max="100" required></label>
+      </div>
+      <div class="dialog-actions"><button class="primary" type="submit">保存备赛设置</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="model-dialog" aria-labelledby="model-title">
+    <form id="model-form" method="dialog" autocomplete="off">
+      <div class="dialog-header"><h2 id="model-title">模型设置</h2><button class="icon-button" id="model-close" type="button" aria-label="关闭模型设置">×</button></div>
+      <div id="model-fields" class="model-fields">
+        <label for="model-provider">服务商</label>
+        <select id="model-provider"></select>
+        <div id="model-service-config" class="model-service-config" hidden>
+          <label for="model-id">模型 ID</label>
+          <input id="model-id" type="text" maxlength="160" autocomplete="off" spellcheck="false" aria-describedby="model-id-hint">
+          <p id="model-id-hint" class="model-field-note"></p>
+          <div class="model-key-label"><label for="model-key">API 密钥</label><a id="model-key-link" target="_blank" rel="noopener noreferrer" hidden>获取 API 密钥 ↗</a></div>
+          <input id="model-key" type="password" maxlength="512" autocomplete="new-password" spellcheck="false" aria-describedby="model-key-state model-key-note">
+          <p id="model-key-state" class="model-field-note"></p>
+          <p id="model-key-note" class="model-field-note">网页输入的密钥仅保存在当前运行的服务中。启用 AI 教练后，当前题目、作答、近期对话和训练设置会发送给所选服务商。</p>
+        </div>
+      </div>
+      <div id="model-message" class="model-message" role="status" hidden></div>
+      <div class="dialog-actions model-actions">
+        <button id="model-clear-key" class="text-button" type="button" hidden>清除会话密钥</button>
+        <button id="model-test" class="secondary" type="button" title="应用当前设置后发送一条测试消息">测试连接</button>
+        <button id="model-save" class="primary" type="submit">保存设置</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
